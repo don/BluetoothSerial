@@ -329,7 +329,8 @@ public class BluetoothSerial extends CordovaPlugin {
         JSONObject json = new JSONObject();
         json.put("name", device.getName());
         json.put("address", device.getAddress());
-        json.put("id", device.getAddress());
+        json.put("id", device.getAddress());        
+        json.put("alias", device.getAlias());
         if (device.getBluetoothClass() != null) {
             json.put("class", device.getBluetoothClass().getDeviceClass());
         }
