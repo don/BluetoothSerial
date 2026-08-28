@@ -30,11 +30,23 @@
             target-dir="src/com/megster/cordova"/>
 
         <config-file target="AndroidManifest.xml" parent="/manifest">
-            <uses-permission android:name="android.permission.BLUETOOTH" />
-            <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" />
-            <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+            <!-- Android <= 11 -->
+            <uses-permission
+                android:name="android.permission.BLUETOOTH"
+                android:maxSdkVersion="30" />
+            <uses-permission
+                android:name="android.permission.BLUETOOTH_ADMIN"
+                android:maxSdkVersion="30" />
+            <!-- <uses-permission
+                android:name="android.permission.ACCESS_COARSE_LOCATION"
+                android:maxSdkVersion="30" /> -->
+            <!-- Android 12+ -->
+            <uses-permission
+                android:name="android.permission.BLUETOOTH_SCAN"
+                android:usesPermissionFlags="neverForLocation" />
+            <uses-permission
+                android:name="android.permission.BLUETOOTH_CONNECT" />
         </config-file>
-
     </platform>
 
     <platform name="ios">
@@ -43,6 +55,16 @@
             <feature name="BluetoothSerial">
                 <param name="ios-package" value="MEGBluetoothSerial" onload="true"/>
             </feature>
+        </config-file>
+        
+        <config-file target="*-Info.plist"
+                     parent="NSBluetoothAlwaysUsageDescription">
+            <string>This app uses Bluetooth to connect to the thermal printer.</string>
+        </config-file>
+    
+        <config-file target="*-Info.plist"
+                     parent="NSBluetoothPeripheralUsageDescription">
+            <string>This app uses Bluetooth to connect to the thermal printer.</string>
         </config-file>
 
         <header-file src="src/ios/MEGBluetoothSerial.h" target-dir="BluetoothSerial" />
